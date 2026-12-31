@@ -57,7 +57,6 @@ def get_weather(my_city):
                     wind = f"{wind_day}" if wind_day != "--" else f"{wind_night}"
                     return this_city, temp, weather_typ, wind
 
-
 def get_access_token():
     # 获取access token的url
     url = 'https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid={}&secret={}' \
@@ -67,7 +66,6 @@ def get_access_token():
     access_token = response.get('access_token')
     return access_token
 
-
 def get_daily_love():
     # 每日一句情话
     url = "https://api.lovelive.tools/api/SweetNothings/Serialization/Json"
@@ -76,7 +74,6 @@ def get_daily_love():
     sentence = all_dict['returnObj'][0]
     daily_love = sentence
     return daily_love
-
 
 def send_weather(access_token, weather):
     # touser 就是 openID
@@ -115,8 +112,6 @@ def send_weather(access_token, weather):
     }
     url = 'https://api.weixin.qq.com/cgi-bin/message/template/send?access_token={}'.format(access_token)
     print(requests.post(url, json.dumps(body)).text)
-
-
 
 def weather_report(this_city):
     # 1.获取access_token
